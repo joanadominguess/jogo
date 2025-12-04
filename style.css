@@ -1,0 +1,44 @@
+body {
+    background-color: #f0f2f5;
+}
+
+#game-area {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border: 2px solid #ccc;
+    background-color: #fff;
+    overflow: hidden; /* Garante que as bolinhas não saiam da área */
+    cursor: crosshair;
+}
+
+.ball {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+}
+
+/* Cores das bolinhas (do Bootstrap) */
+.ball-red { background-color: #fd0922; }
+.ball-blue { background-color: #10f123; }
+.ball-green { background-color: #0bf2fa; }
+.ball-yellow { background-color: #dd0ef0; }
+.ball-purple { background-color: #fa066c; }
+
+.ball-explode {
+    animation: explode 0.25s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
